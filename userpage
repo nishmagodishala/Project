@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard | BrandName</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #f3f4f6;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    header {
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #374151;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #2563eb;
+    }
+
+    .btn-logout {
+      background-color: #ef4444;
+      color: #ffffff !important;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+    }
+
+    .btn-logout:hover {
+      background-color: #dc2626;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Profile Sidebar */
+    .profile-card {
+      background: #ffffff;
+      padding: 2rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      height: fit-content;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .profile-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-card p {
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      text-align: left;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 1rem;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-menu a {
+      display: block;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      color: #374151;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .sidebar-menu a.active,
+    .sidebar-menu a:hover {
+      background-color: #eff6ff;
+      color: #2563eb;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      padding: 1.25rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-card strong {
+      font-size: 1.5rem;
+      color: #111827;
+    }
+
+    /* Profile Settings Form */
+    .settings-card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .settings-card h3 {
+      margin-bottom: 1.25rem;
+      font-size: 1.15rem;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 0.75rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .btn-save {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .btn-save:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="home.html" class="logo">BrandName</a>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="user.html">Dashboard</a>
+      <a href="index.html" class="btn-logout">Log Out</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Left Sidebar -->
+    <aside class="profile-card">
+      <div class="avatar">JD</div>
+      <h2>Jane Doe</h2>
+      <p>jane.doe@example.com</p>
+
+      <ul class="sidebar-menu">
+        <li><a href="#" class="active">Profile Settings</a></li>
+        <li><a href="#">Security & Password</a></li>
+        <li><a href="#">Notifications</a></li>
+        <li><a href="#">Billing</a></li>
+      </ul>
+    </aside>
+
+    <!-- Right Content -->
+    <section class="main-content">
+      <!-- Quick Overview Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Active Projects</span>
+          <strong>12</strong>
+        </div>
+        <div class="stat-card">
+          <span>Tasks Completed</span>
+          <strong>48</strong>
+        </div>
+        <div class="stat-card">
+          <span>Account Plan</span>
+          <strong>Pro</strong>
+        </div>
+      </div>
+
+      <!-- Account Details Form -->
+      <div class="settings-card">
+        <h3>Account Information</h3>
+        <form action="/update-profile" method="POST">
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="first-name">First Name</label>
+              <input type="text" id="first-name" name="first_name" value="Jane" required>
+            </div>
+            <div class="input-group">
+              <label for="last-name">Last Name</label>
+              <input type="text" id="last-name" name="last_name" value="Doe" required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" value="jane.doe@example.com" required>
+            </div>
+            <div class="input-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" value="+91 98765 43210">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-save">Save Changes</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
+
